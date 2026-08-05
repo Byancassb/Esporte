@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Esporte</title>
+</head>
+<body>
+    <h1>Editar Esporte</h1>
+    <form action="{{ url_for('editar_esporte', id=esporte.uid) }}" method="POST">
+        <label>Nome:</label><br>
+        <input type="text" name="nome" value="{{ esporte.nome }}" required><br><br>
+
+        <label>Modalidade:</label><br>
+        <input type="text" name="modalidade" value="{{ esporte.modalidade }}" required><br><br>
+
+        <label>Categoria:</label><br>
+        <input type="text" name="categoria" value="{{ esporte.categoria }}"><br><br>
+
+        <label>Federação:</label><br>
+        <input type="text" name="federacao" value="{{ esporte.federacao }}"><br><br>
+
+        <label>É Olímpico?</label><br>
+        <select name="olimpico">
+            <option value="True" {% if esporte.olimpico %}selected{% endif %}>Sim</option>
+            <option value="False" {% if not esporte.olimpico %}selected{% endif %}>Não</option>
+        </select><br><br>
+
+        <label>Expoente (Atleta principal):</label><br>
+        <input type="text" name="expoente" value="{{ esporte.expoente }}"><br><br>
+
+        <button type="submit">Atualizar</button>
+        <a href="{{ url_for('home') }}">Cancelar</a>
+    </form>
+</body>
+</html>

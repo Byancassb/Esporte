@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Esportes</title>
+</head>
+<body>
+    <h1>Esportes Cadastrados</h1>
+    <a href="{{ url_for('cadastrar_esporte') }}">Cadastrar Novo Esporte</a>
+    <hr>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Modalidade</th>
+                <th>Categoria</th>
+                <th>Federação</th>
+                <th>Olímpico?</th>
+                <th>Expoente</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for esporte in esportes %}
+            <tr>
+                <td>{{ esporte.uid }}</td>
+                <td>{{ esporte.nome }}</td>
+                <td>{{ esporte.modalidade }}</td>
+                <td>{{ esporte.categoria }}</td>
+                <td>{{ esporte.federacao }}</td>
+                <td>{{ 'Sim' if esporte.olimpico else 'Não' }}</td>
+                <td>{{ esporte.expoente }}</td>
+                <td>
+                    <a href="{{ url_for('editar_esporte', id=esporte.uid) }}">Editar</a> | 
+                    <a href="{{ url_for('deletar_esporte', id=esporte.uid) }}" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8">Nenhum esporte cadastrado.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

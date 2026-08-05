@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastrar Esporte</title>
+</head>
+<body>
+    <h1>Novo Esporte</h1>
+    <form action="{{ url_for('cadastrar_esporte') }}" method="POST">
+        <label>Nome:</label><br>
+        <input type="text" name="nome" required><br><br>
+
+        <label>Modalidade:</label><br>
+        <input type="text" name="modalidade" required><br><br>
+
+        <label>Categoria:</label><br>
+        <input type="text" name="categoria"><br><br>
+
+        <label>Federação:</label><br>
+        <input type="text" name="federacao"><br><br>
+
+        <label>É Olímpico?</label><br>
+        <select name="olimpico">
+            <option value="True">Sim</option>
+            <option value="False" selected>Não</option>
+        </select><br><br>
+
+        <label>Expoente (Atleta principal):</label><br>
+        <input type="text" name="expoente"><br><br>
+
+        <button type="submit">Salvar</button>
+        <a href="{{ url_for('home') }}">Voltar</a>
+    </form>
+</body>
+</html>
